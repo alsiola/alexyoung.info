@@ -37,6 +37,19 @@ const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month:
   .prose :global(code) { font-family: var(--mono); font-size: .85em; background: var(--bg-2); padding: .15em .4em; border: 1px solid var(--line); }
   .prose :global(pre) { background: var(--bg-2) !important; border: 1px solid var(--line); padding: 20px; overflow-x: auto; font-size: 14px; }
   .prose :global(pre code) { background: none; border: 0; padding: 0; }
+  .prose :global(pre[data-title]::before) { content: attr(data-title); display: block; position: sticky; left: 0; width: fit-content; color: var(--ink-dim); font-family: var(--mono); font-size: 13px; margin-bottom: 14px; }
+  .prose :global(pre.has-diff[data-title]::before) { padding-left: 20px; left: 0; }
+  .prose :global(pre.has-diff) { padding-inline: 0; }
+  .prose :global(pre.has-diff code) { display: block; width: max-content; min-width: 100%; }
+  .prose :global(pre.has-diff .line) { display: inline-block; width: 100%; min-height: 1lh; vertical-align: top; padding: 0 20px 0 36px; position: relative; }
+  .prose :global(pre.has-diff .line.diff::before) { position: absolute; left: 16px; }
+  .prose :global(pre.has-diff .line.add) { background: rgb(74 200 120 / .13); box-shadow: inset 3px 0 #4ac878; }
+  .prose :global(pre.has-diff .line.add::before) { content: '+'; color: #4ac878; }
+  .prose :global(pre.has-diff .line.remove) { background: rgb(255 84 84 / .13); box-shadow: inset 3px 0 #ff5454; }
+  .prose :global(pre.has-diff .line.remove::before) { content: '-'; color: #ff5454; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.5; margin: 2em 0; }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { color: var(--ink-dim); font-weight: 400; }
   .prose :global(img) { max-width: 100%; height: auto; }
   .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
 </style>
