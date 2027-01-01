@@ -10,7 +10,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.7"
+    "astro": "^7.4.7",
+    "posthog-js": "^1.469.0"
   },
   "devDependencies": {
     "@netlify/functions": "^6.1.1"

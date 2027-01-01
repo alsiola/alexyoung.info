@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy" description="What alexyoung.info collects about visitors, and how to opt out of analytics.">
+  <header class="wrap page-head">
+    <h1 class="display rise">Privacy</h1>
+    <p>What this site collects, who handles it, and how to opt out of analytics.</p>
+  </header>
+
+  <div class="wrap policy">
+    <section id="opt-out" class="opt-out">
+      <h2>Analytics opt-out</h2>
+      <p class="state" role="status" aria-live="polite">Opting out needs JavaScript. So do the analytics, so if it's turned off you aren't being counted.</p>
+      <button type="button" class="ph-no-capture" hidden>Opt out</button>
+    </section>
+
+    <section>
+      <h2>Who runs this site</h2>
+      <p>I'm Alex Young, and I'm the data controller for alexyoung.info. For anything about privacy, use the <a href="/contact/">contact form</a>.</p>
+    </section>
+
+    <section>
+      <h2>Analytics</h2>
+      <p>I use <a href="https://posthog.com/">PostHog</a> to see which pages get read and how people find them. It records the pages you visit, the links and buttons you click, the site that referred you, and your browser, operating system, screen size, language and time zone. It doesn't record your screen or what you type into the contact form.</p>
+      <p>It runs without cookies and stores nothing in your browser. To count visitors, PostHog's servers combine your IP address and browser details with a random value that changes daily, and turn them into an anonymous ID. Your IP address isn't saved with the analytics data, and the ID can't be used to recognise you from one day to the next.</p>
+      <p>The data is held on PostHog's EU servers, and is deleted when the retention period on my PostHog plan ends. My legal basis is legitimate interests: knowing what gets read. You can object at any time with the <a href="#opt-out">opt-out above</a>.</p>
+      <p>If you opt out, your browser's local storage keeps a note of that choice, so it applies to this browser only. Clearing your site data clears it, and you'd need to opt out again.</p>
+    </section>
+
+    <section>
+      <h2>Contact form</h2>
+      <p>When you send a message, I get your name, email address and what you wrote. <a href="https://resend.com/">Resend</a> delivers it to my inbox as an email. I use it to read and reply to you, on the basis of legitimate interests, and keep it for as long as the conversation needs. Ask and I'll delete it.</p>
+    </section>
+
+    <section>
+      <h2>Hosting and fonts</h2>
+      <p><a href="https://www.netlify.com/">Netlify</a> hosts the site, and the fonts come from <a href="https://fonts.google.com/">Google Fonts</a>. Both receive your IP address and browser details when your browser asks them for files.</p>
+      <p>Some of these companies are based in the US, so your data may be processed there.</p>
+    </section>
+
+    <section>
+      <h2>Your rights</h2>
+      <p>Under UK and EU data protection law you can ask for a copy of the personal data I hold about you, have it corrected or deleted, or object to how I use it. <a href="/contact/">Get in touch</a> and I'll sort it out. If you're unhappy with how I handle it, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>, or to your local regulator in the EU.</p>
+    </section>
+
+    <p class="mono updated">Last updated 1 January 2027</p>
+  </div>
+</Base>
+
+<style>
+  .policy { display: flex; flex-direction: column; gap: 40px; padding-bottom: clamp(72px, 10vw, 128px); }
+  .policy > * { max-width: 680px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0 0 12px; }
+  section p { margin: 0 0 16px; }
+  section p:last-child { margin-bottom: 0; }
+  a { text-underline-offset: 4px; }
+  a:hover { color: var(--accent); }
+  section { scroll-margin-top: 88px; }
+  .opt-out { border-block: 1px solid var(--line); padding-block: 28px; }
+  button {
+    font: inherit; font-weight: 500; color: var(--bg); background: var(--accent);
+    border: 0; padding: 12px 28px; cursor: pointer; transition: background .2s;
+  }
+  button:hover { background: var(--ink); }
+  .updated { color: var(--ink-dim); margin: 0; }
+</style>
+
+<script>
+  import { hasOptedOut, setOptOut } from '../lib/analytics';
+
+  const section = document.getElementById('opt-out') as HTMLElement;
+  const state = section.querySelector('.state') as HTMLElement;
+  const button = section.querySelector('button') as HTMLButtonElement;
+
+  const render = () => {
+    const out = hasOptedOut();
+    state.textContent = out
+      ? "You've opted out. Nothing you do here is sent to PostHog from this browser."
+      : 'Your visits are currently counted, anonymously and without cookies.';
+    button.textContent = out ? 'Opt back in' : 'Opt out';
+    button.hidden = false;
+  };
+
+  button.addEventListener('click', () => {
+    if (setOptOut(!hasOptedOut())) render();
+    else state.textContent = "Your browser is blocking local storage, so your choice couldn't be saved. Allow it for this site and try again.";
+  });
+  render();
+</script>

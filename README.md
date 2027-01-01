@@ -27,3 +27,9 @@ date: 2026-11-07
 - `RESEND_API_KEY`
 - `CONTACT_TO`: the inbox that receives messages
 - `CONTACT_FROM`: a sender on a domain verified in Resend, e.g. `Website <contact@alexyoung.info>`
+
+## Analytics
+
+`src/lib/analytics.ts` runs [PostHog](https://posthog.com) (EU) in cookieless mode, in production builds only. It needs **Cookieless tracking** turned on in PostHog under Settings > Web analytics, or every event is discarded.
+
+Visitors opt out at `/privacy/`. If you change what PostHog collects, update that page too.
